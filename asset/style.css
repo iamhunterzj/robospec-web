@@ -2391,3 +2391,515 @@ h1, h2, h3, h4, h5, h6 {
     gap: 3rem;
   }
 }
+
+/* ==========================================================================
+   Careers Page Styles
+   ========================================================================== */
+.careers-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 2.25rem;
+}
+
+.careers-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.2rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.careers-filter-btn:hover {
+  color: #ffffff;
+  border-color: rgba(92, 158, 255, 0.4);
+  background: rgba(92, 158, 255, 0.08);
+}
+
+.careers-filter-btn.active {
+  color: #ffffff;
+  background: rgba(92, 158, 255, 0.16);
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 18px rgba(92, 158, 255, 0.18);
+}
+
+.careers-filter-count {
+  font-size: 0.78rem;
+  padding: 0.1rem 0.48rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #cbd5e1;
+}
+
+.careers-filter-btn.active .careers-filter-count {
+  background: rgba(92, 158, 255, 0.28);
+  color: #ffffff;
+}
+
+.roles-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.role-card {
+  background: rgba(20, 20, 20, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.role-card:hover {
+  border-color: rgba(92, 158, 255, 0.35);
+  background: rgba(24, 24, 28, 0.75);
+}
+
+.role-card.is-open {
+  border-color: rgba(92, 158, 255, 0.45);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+}
+
+.role-card.is-hidden {
+  display: none;
+}
+
+.role-card-header {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  padding: 1.75rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  cursor: pointer;
+}
+
+.role-card-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.role-card-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.role-card-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+}
+
+.role-dept-tag {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(92, 158, 255, 0.12);
+  border: 1px solid rgba(92, 158, 255, 0.3);
+  color: #82b4ff;
+}
+
+.role-summary-line {
+  font-size: 0.98rem;
+  color: var(--text-secondary);
+  max-width: 760px;
+  line-height: 1.55;
+}
+
+.role-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.15rem;
+}
+
+.role-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.84rem;
+  color: #cbd5e1;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.role-toggle-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.role-toggle-label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #82b4ff;
+}
+
+.role-toggle-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(92, 158, 255, 0.1);
+  border: 1px solid rgba(92, 158, 255, 0.25);
+  color: #82b4ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.role-card.is-open .role-toggle-icon {
+  transform: rotate(180deg);
+  background: rgba(92, 158, 255, 0.2);
+}
+
+.role-card-body {
+  display: none;
+  padding: 0 2rem 2rem 2rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.role-card.is-open .role-card-body {
+  display: block;
+}
+
+.role-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.25rem;
+  padding-top: 1.75rem;
+  margin-bottom: 2rem;
+}
+
+.role-detail-col h4 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+  margin-bottom: 1rem;
+}
+
+.role-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.role-list li {
+  position: relative;
+  padding-left: 1.25rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #d4d4d8;
+}
+
+.role-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.58rem;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  box-shadow: 0 0 8px rgba(92, 158, 255, 0.6);
+}
+
+.role-actions-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.role-actions-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.role-apply-inline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.role-apply-label {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.role-apply-email {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #ffffff;
+  padding: 0.35rem 0.8rem;
+  border-radius: 8px;
+  background: rgba(5, 5, 8, 0.8);
+  border: 1px solid rgba(92, 158, 255, 0.3);
+}
+
+.role-subject-hint {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.role-subject-hint code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.82rem;
+  color: #e0f2fe;
+  background: rgba(92, 158, 255, 0.1);
+  border: 1px solid rgba(92, 158, 255, 0.22);
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+}
+
+.general-role-card {
+  margin-top: 1.5rem;
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  border: 1px dashed rgba(92, 158, 255, 0.35);
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(92, 158, 255, 0.07) 0%, rgba(18, 18, 22, 0.6) 100%);
+}
+
+.general-role-card h3 {
+  font-size: 1.3rem;
+  color: #ffffff;
+  margin-bottom: 0.4rem;
+}
+
+.general-role-card p {
+  color: var(--text-secondary);
+  font-size: 0.96rem;
+  max-width: 640px;
+}
+
+.careers-apply-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 3.5rem;
+  align-items: start;
+}
+
+.careers-process-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 1.75rem;
+}
+
+.careers-process-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.2rem 1.35rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+}
+
+.careers-step-num {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(92, 158, 255, 0.14);
+  border: 1px solid rgba(92, 158, 255, 0.32);
+  color: #82b4ff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.careers-process-step h4 {
+  font-size: 1.05rem;
+  color: #ffffff;
+  margin-bottom: 0.25rem;
+}
+
+.careers-process-step p {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.careers-email-card {
+  padding: 2.5rem;
+  background: rgba(18, 18, 22, 0.72);
+  border: 1px solid rgba(92, 158, 255, 0.28);
+  border-radius: 18px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+}
+
+.careers-email-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+  border-radius: 12px;
+  background: rgba(5, 5, 8, 0.85);
+  border: 1px solid rgba(92, 158, 255, 0.35);
+}
+
+.careers-email-address {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+  word-break: break-all;
+}
+
+.copy-email-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(92, 158, 255, 0.14);
+  border: 1px solid rgba(92, 158, 255, 0.35);
+  color: #e0f2fe;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.25s ease;
+}
+
+.copy-email-btn:hover {
+  background: rgba(92, 158, 255, 0.25);
+  color: #ffffff;
+}
+
+.copy-email-btn.copied {
+  background: rgba(34, 197, 94, 0.18);
+  border-color: rgba(34, 197, 94, 0.45);
+  color: #86efac;
+}
+
+.careers-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin: 1.25rem 0 1.75rem;
+}
+
+.careers-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.93rem;
+  color: #d4d4d8;
+  line-height: 1.5;
+}
+
+.careers-check-dot {
+  color: var(--accent-primary);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.careers-inline-callout {
+  margin-top: 2rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 14px;
+  background: rgba(92, 158, 255, 0.06);
+  border: 1px solid rgba(92, 158, 255, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.careers-inline-callout p {
+  font-size: 0.95rem;
+  color: #e2e8f0;
+  margin: 0;
+}
+
+.careers-inline-link {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #82b4ff;
+  white-space: nowrap;
+}
+
+.careers-inline-link:hover {
+  color: #ffffff;
+}
+
+@media (max-width: 960px) {
+  .role-details-grid,
+  .careers-apply-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .general-role-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .role-card-header {
+    padding: 1.4rem 1.35rem;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .role-card-body {
+    padding: 0 1.35rem 1.5rem 1.35rem;
+  }
+
+  .role-toggle-wrap {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .careers-email-card {
+    padding: 1.75rem;
+  }
+
+  .careers-email-box {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
